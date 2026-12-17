@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Future Investors Club — Classroom</title>
+    <title>Future Investors Club — Clafssroom</title>
     <meta name="claude:search" content="Sample website for Future Investors Club Classroom, a free student-led financial literacy program for New York City public schools. Browse lessons, run a demo lesson, view a sample instruction record, request a session, and see a chapter console with sample data. Editorial serif look with document-style cards.">
     <meta
       name="description"
@@ -2576,6 +2576,7 @@ hr.rule {
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="#/lessons" data-nav="lessons">Lessons</a>
           <a href="#/educators" data-nav="educators">For educators</a>
+                    <a href="#/about" data-nav="about">About</a>
           <a href="#/console" data-nav="console">Chapter console</a>
           <a class="btn btn--primary" href="#/lesson/diversification">Try a lesson</a>
         </nav>
@@ -3039,6 +3040,13 @@ hr.rule {
       </div>
 
       <!-- ============================= CONSOLE ============================= -->
+      <div class="view view--pad" data-view="about">
+        <div class="container">
+          <p class="eyebrow">About us</p>
+          <h1 style="margin-top: var(--space-4)">Who we are</h1>
+          <p class="lede mt-4">Write your page text here.</p>
+        </div>
+      </div>
       <div class="view view--pad" data-view="console">
         <div class="container" data-console></div>
       </div>
@@ -4066,7 +4074,7 @@ hr.rule {
 
   /* --------------------------------------------------------------- router */
 
-  const VIEWS = ['home', 'lessons', 'lesson', 'run', 'packet', 'educators', 'console'];
+  const VIEWS = ['home', 'lessons', 'lesson', 'run', 'packet', 'educators', 'console', 'about'];
 
   function parseHash() {
     const hash = location.hash;
