@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Future Investors Club — Clafssroom</title>
+    <title>Future Investors Club — Classroom</title>
     <meta name="claude:search" content="Sample website for Future Investors Club Classroom, a free student-led financial literacy program for New York City public schools. Browse lessons, run a demo lesson, view a sample instruction record, request a session, and see a chapter console with sample data. Editorial serif look with document-style cards.">
     <meta
       name="description"
@@ -4203,6 +4203,25 @@ hr.rule {
   });
 })();
 
+</script>
+<script>
+(function(){
+  var API="https://tfrcfxssodnxmqhboszq.supabase.co",KEY="sb_publishable_I4747WKTusQfv9NvDY1UDw_TOyiBae0";
+  function tick(){
+    var c=document.querySelector(".join-code");
+    if(!c)return;
+    var code=c.textContent.trim();
+    if(!/^[A-Z0-9]{6}$/.test(code))return;
+    fetch(API+"/rest/v1/rpc/join_count",{method:"POST",headers:{"apikey":KEY,"Content-Type":"application/json"},body:JSON.stringify({code:code})})
+    .then(function(r){return r.ok?r.json():null}).then(function(n){
+      if(typeof n!=="number")return;
+      var el=document.querySelector("[data-live-joined]");
+      if(!el){el=document.createElement("p");el.setAttribute("data-live-joined","");el.style.cssText="margin-top:12px;font-weight:600";c.parentNode.appendChild(el)}
+      el.textContent="Joined on their own devices: "+n;
+    }).catch(function(){});
+  }
+  setInterval(tick,3000);
+})();
 </script>
   </body>
 </html>
