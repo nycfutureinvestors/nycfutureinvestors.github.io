@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join your class — Future Investors Club</title>
+<meta name="description" content="Enter the six-character class code shown on your classroom screen.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,600&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f0;--surface:#fffdf9;--soft:#efeadf;--line:#d6ccba;--text:#14211b;--muted:#5a675f;--primary:#0f5945;--primary-hover:#0a4334;--on-primary:#fbf8f1;--accent:#c0801a;--accent-soft:#f2e0bd;--error:#a3341f;
+--display:Boska,Georgia,"Times New Roman",serif;--body:Switzer,"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{padding:18px 22px}
+.wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 1.1rem var(--display)}
+.wordmark b{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:var(--primary);color:var(--on-primary);font:700 .85rem var(--body)}
+main{flex:1;display:grid;place-items:center;padding:8px 22px 48px}
+.card{width:100%;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 26px;box-shadow:0 2px 4px rgba(40,34,20,.05),0 12px 32px rgba(40,34,20,.07)}
+h1{font:600 clamp(2rem,8vw,2.6rem)/1.1 var(--display);letter-spacing:-.015em;margin-bottom:10px}
+.lede{color:var(--muted);margin-bottom:24px}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{display:block;width:100%;font:600 2rem/1 var(--body);letter-spacing:.35em;text-align:center;text-transform:uppercase;padding:18px 10px 18px calc(10px + .35em);background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:10px}
+input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 4px var(--accent-soft)}
+input::placeholder{color:#b9b19f;letter-spacing:.35em}
+.hint{font-size:.92rem;color:var(--muted);margin:10px 0 20px}
+.err{color:var(--error);font-weight:600;min-height:1.6em;margin:-8px 0 8px}
+.btn{display:block;width:100%;font:700 1.1rem var(--body);background:var(--primary);color:var(--on-primary);border:0;border-radius:10px;padding:16px;cursor:pointer}
+.btn:hover{background:var(--primary-hover)}
+.btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line);margin-top:18px}
+.btn.ghost:hover{background:var(--soft)}
+.in{text-align:center}
+.stamp{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);border-radius:4px;padding:2px 10px;margin-bottom:16px}
+.code{font:600 2.4rem/1 var(--display);letter-spacing:.25em;padding:14px 0 14px .25em;margin:18px 0;background:var(--soft);border-radius:10px}
+.fine{font-size:.9rem;color:var(--muted);margin-top:22px}
+[hidden]{display:none}
+footer{text-align:center;padding:0 22px 26px;font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><a class="wordmark" href="../"><b aria-hidden="true">FI</b>Future Investors</a></header>
+
+<main>
+<div class="card">
+<form id="join" novalidate>
+<h1>Join your class</h1>
+<p class="lede">Type the code from the screen at the front of the room.</p>
+<label for="code">Class code</label>
+<input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="6" placeholder="••••••" aria-describedby="hint err">
+<p class="hint" id="hint">Six characters. Codes never use the letters O or I, or the numbers 0 or 1.</p>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Join</button>
+</form>
+
+<div class="in" id="in" hidden aria-live="polite">
+<span class="stamp">You’re in</span>
+<h1>Eyes on the screen.</h1>
+<p class="lede" style="margin-bottom:0">Your class code is</p>
+<p class="code" id="shown"></p>
+<p>Your teacher and instructors will take it from here.</p>
+<p class="fine">There are no names or accounts here. Please don’t type your name or any personal information.</p>
+<button class="btn ghost" id="again" type="button">Use a different code</button>
+</div>
+</div>
+</main>
+
+<footer>Future Investors Club is a student-led education project. Lessons are educational only and are not investment advice.</footer>
+
+<script>
+(function(){
+  var API="https://tfrcfxssodnxmqhboszq.supabase.co",KEY="sb_publishable_I4747WKTusQfv9NvDY1UDw_TOyiBae0";
+  var ALLOWED="ACDEFGHJKLMNPQRTUVWXY34679";
+  var form=document.getElementById("join"),box=document.getElementById("in"),
+      input=document.getElementById("code"),err=document.getElementById("err"),
+      shown=document.getElementById("shown"),btn=form.querySelector("button[type=submit]");
+  function rand(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return Math.random().toString(36).slice(2)+Date.now().toString(36)+Math.random().toString(36).slice(2);
+  }
+  function studentId(){
+    try{var s=localStorage.getItem("fic_sid");if(!s||s.length<8){s=rand();localStorage.setItem("fic_sid",s)}return s}
+    catch(e){return rand()}
+  }
+  input.addEventListener("input",function(){
+    var v=input.value.toUpperCase(),out="";
+    for(var i=0;i<v.length;i++){if(ALLOWED.indexOf(v[i])>-1)out+=v[i]}
+    input.value=out.slice(0,6);
+    err.textContent="";
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var code=input.value;
+    if(code.length<6){err.textContent="Enter all six characters from the screen.";input.focus();return}
+    btn.disabled=true;btn.textContent="Joining\u2026";err.textContent="";
+    fetch(API+"/rest/v1/joins",{
+      method:"POST",
+      headers:{"apikey":KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify({class_code:code,student_id:studentId()})
+    }).then(function(r){
+      if(r.ok||r.status===409){
+        shown.textContent=code;form.hidden=true;box.hidden=false;window.scrollTo(0,0);
+      }else{throw new Error("status "+r.status)}
+    }).catch(function(){
+      err.textContent="Couldn\u2019t connect. Check your wifi and try again, or ask your teacher.";
+    }).then(function(){btn.disabled=false;btn.textContent="Join"});
+  });
+  document.getElementById("again").addEventListener("click",function(){
+    box.hidden=true;form.hidden=false;input.value="";input.focus();
+  });
+})();
+</script>
+</body>
+</html>
